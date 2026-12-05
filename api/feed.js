@@ -50,7 +50,7 @@ const SECTION_OK = /\/(crime|crimes|criminal|crime-in-israel|law|legal|courts?|j
 // Rejet immédiat, quel que soit le titre. C'est ce qui élimine les tribunes.
 // Le delimiteur accepte le point : chez Walla, les rubriques sont en
 // sous-domaine (sports.walla.co.il, celebs.walla.co.il) et non en chemin.
-const SECTION_KO = /[\/.](opinions?|opinion|blogs?|columns?|editorial|sport|sports|business|finance|markets|economy|tech|technology|digital|health|food|travel|tourism|culture|art|books|movies|tv|celebs|celebrity|entertainment|trending|trending-online|viral|gossip|gallery|humor|fashion|cars|auto|real-estate|realestate|magazine|weather|judaism|jewish-world|lifestyle|science|environment|world-news|world|usa|us-news|international|abroad|europe|חו"ל|עולם|דעות|ספורט|כלכלה|תרבות|בריאות|אוכל|רכב)([\/.]|$|\?)/i;
+const SECTION_KO = /[\/.](opinions?|opinion|blogs?|columns?|editorial|sport|sports|business|finance|markets|economy|tech|technology|digital|health|food|travel|tourism|culture|art|books|movies|tv|celebs|celebrity|entertainment|forreal|reality|television|trending|trending-online|viral|gossip|gallery|humor|fashion|cars|auto|real-estate|realestate|magazine|weather|judaism|jewish-world|lifestyle|science|environment|world-news|world|usa|us-news|international|abroad|europe|חו"ל|עולם|דעות|ספורט|כלכלה|תרבות|בריאות|אוכל|רכב)([\/.]|$|\?)/i;
 
 // --- 3. Pertinence par mots-cles (secours, si la rubrique est muette) --------
 //
