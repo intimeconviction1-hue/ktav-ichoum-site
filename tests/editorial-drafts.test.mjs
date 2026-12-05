@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {candidateId,transition,makeDraftHandler} from '../api/editorial-drafts.js';
+const candidate={url:'https://example.org/case',title:'Dossier'};
+const id=candidateId(candidate.url);
+const input={id,action:'save',headline:'Titre',body:'Article original',evidence:'Sources contrôlées',rights:'Illustration originale',stage:'Enquête',image:'original'};
+const legal=['sources','facts','privacy','presumption','originality'];
+test('save resets approval and ignores client publication flags',()=>{const d=transition(null,{...input,status:'published',publicationAllowed:true},candidate);assert.equal(d.status,'draft');assert.equal(d.publicationAllowed,false);assert.deepEqual(d.checks,[]);});
+test('reject direct approval and incomplete legal checks',()=>{const d=transition(null,input,candidate);assert.throws(()=>transition(d,{id,action:'approve',checks:['approval']},candidate));assert.throws(()=>transition(d,{id,action:'legal',checks:['sources']},candidate));});
+test('complete sequential review never publishes automatically',()=>{let d=transition(null,input,candidate);d=transition(d,{id,action:'legal',checks:legal},candidate);d=transition(d,{id,action:'photo',checks:['rights']},candidate);d=transition(d,{id,action:'approve',checks:['approval']},candidate);assert.equal(d.status,'ready_for_publication');assert.equal(d.publicationAllowed,false);assert.equal(transition(d,input,candidate).status,'draft');});
+test('unknown candidate and invalid path rejected',()=>{assert.throws(()=>transition(null,{...input,id:'../secret'},candidate));assert.throws(()=>transition(null,input,{url:'https://example.org/other'}));});
+const response=()=>({headers:{},setHeader(k,v){this.headers[k]=v},status(n){this.code=n;return this},json(x){this.body=x;return this}});
+const secret='fixture-only-long-secret-not-production';
+test('anonymous drafts cannot access storage',async()=>{const h=makeDraftHandler({secret:()=>secret,storage:{read(){throw Error('must not read')}}});const r=response();await h({method:'GET',headers:{},query:{id}},r);assert.equal(r.code,401);});
+test('authenticated mock storage persists and reloads draft',async()=>{const data=new Map([['editorial/current.json',{candidates:[candidate]}]]);const h=makeDraftHandler({secret:()=>secret,storage:{read:p=>data.get(p),write:(p,v)=>data.set(p,v)}});const headers={authorization:'Bearer '+secret};let r=response();await h({method:'POST',headers,body:input},r);assert.equal(r.code,200);r=response();await h({method:'GET',headers,query:{id}},r);assert.equal(r.body.draft.headline,'Titre');assert.equal(r.body.draft.publicationAllowed,false);});
