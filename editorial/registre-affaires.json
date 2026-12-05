@@ -1,0 +1,72 @@
+{
+  "version": 1,
+  "updated": "2026-12-05",
+  "cases": [
+    {
+      "id": "factures-galilee",
+      "title": "Fraude fiscale présumée en Galilée",
+      "stage": "enquete",
+      "sourceDate": "2026-12-03",
+      "sources": [
+        "https://www.globes.co.il/news/article.aspx?did=1001566149",
+        "https://www.mako.co.il/news-money/2026_q4/Article-59b918094ad32a1032.htm"
+      ],
+      "status": "sources_reperees",
+      "nextReview": "2026-12-06",
+      "publication": null,
+      "judgmentVerified": false
+    },
+    {
+      "id": "extradition-chypre",
+      "title": "Refus d'extradition à Chypre",
+      "stage": "decision",
+      "sourceDate": "2026-12-04",
+      "sources": [
+        "https://www.jpost.com/israel-news/article-917127"
+      ],
+      "status": "sources_reperees",
+      "nextReview": "2026-12-06",
+      "publication": null,
+      "judgmentVerified": false
+    },
+    {
+      "id": "eilat-rehabilitation",
+      "title": "Violences conjugales : réhabilitation",
+      "stage": "decision",
+      "sourceDate": "2026-12-04",
+      "sources": [
+        "https://www.yomyom.net/article.asp?id=69032"
+      ],
+      "status": "sources_reperees",
+      "nextReview": "2026-12-06",
+      "publication": null,
+      "judgmentVerified": false
+    },
+    {
+      "id": "eilat-cambriolages",
+      "title": "Cambriolages : peine aménagée",
+      "stage": "decision",
+      "sourceDate": "2026-12-04",
+      "sources": [
+        "https://www.yomyom.net/article.asp?id=69028"
+      ],
+      "status": "sources_reperees",
+      "nextReview": "2026-12-06",
+      "publication": null,
+      "judgmentVerified": false
+    },
+    {
+      "id": "beer-sheva-universite",
+      "title": "Poursuites concernant un ancien enseignant",
+      "stage": "poursuites",
+      "sourceDate": "2026-12-03",
+      "sources": [
+        "https://br7news.co.il/he/news/news-1796293038"
+      ],
+      "status": "sources_reperees",
+      "nextReview": "2026-12-06",
+      "publication": null,
+      "judgmentVerified": false
+    }
+  ]
+}
