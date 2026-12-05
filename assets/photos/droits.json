@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "auditDate": "2026-12-05",
+  "scope": "Références photographiques et couverture WebP relevées dans l'accueil et 13 articles; inventaire non exhaustif des fichiers physiques.",
+  "policy": "Ne pas étendre l'utilisation des visuels non documentés. Vérifier origine, auteur, licence, autorisations, lieu et légende avant toute nouvelle publication. Une image d'ambiance ne constitue pas une photographie de l'affaire.",
+  "entries": [
+    {
+      "path": "/assets/photos/sources/jerusalem-supreme-court.jpg",
+      "type": "photographie présumée, identité du lieu non vérifiée",
+      "pages": [
+        "recit-yazdi-quatre-coudees",
+        "recit-srour-shuafat"
+      ],
+      "rightsStatus": "a_verifier",
+      "author": null,
+      "sourceUrl": null,
+      "license": null,
+      "newUseAllowed": false
+    },
+    {
+      "path": "/assets/photos/sources/jerusalem-police-station.jpg",
+      "type": "photographie présumée, identité du lieu non vérifiée",
+      "pages": [
+        "recit-nahlaot-adulte-presente",
+        "synthese-japanika-grenades",
+        "synthese-operation-on-target",
+        "synthese-razi-jerusalem"
+      ],
+      "rightsStatus": "a_verifier",
+      "author": null,
+      "sourceUrl": null,
+      "license": null,
+      "newUseAllowed": false
+    },
+    {
+      "path": "/assets/photos/sources/tel-aviv-courthouse-01.jpg",
+      "type": "photographie présumée, identité du lieu non vérifiée",
+      "pages": [
+        "index",
+        "recit-ashdod-250-shekels",
+        "dossier-disparus-mont-meron"
+      ],
+      "rightsStatus": "a_verifier",
+      "author": null,
+      "sourceUrl": null,
+      "license": null,
+      "newUseAllowed": false
+    },
+    {
+      "path": "/assets/photos/sources/tel-aviv-courthouse-02.jpg",
+      "type": "photographie présumée, identité du lieu non vérifiée",
+      "pages": [
+        "recit-bir-al-maksour-dix-huit-ans",
+        "recit-eilat-taxi"
+      ],
+      "rightsStatus": "a_verifier",
+      "author": null,
+      "sourceUrl": null,
+      "license": null,
+      "newUseAllowed": false
+    },
+    {
+      "path": "/assets/photos/sources/tel-aviv-courthouse-03.jpg",
+      "type": "photographie présumée, identité du lieu non vérifiée",
+      "pages": [
+        "recit-ramat-gan-wishniak",
+        "synthese-homicides-societe-arabe-2026"
+      ],
+      "rightsStatus": "a_verifier",
+      "author": null,
+      "sourceUrl": null,
+      "license": null,
+      "newUseAllowed": false
+    },
+    {
+      "path": "/assets/photos/cour-supreme-jerusalem.jpg",
+      "type": "photographie présumée",
+      "pages": [
+        "index"
+      ],
+      "rightsStatus": "a_verifier",
+      "author": null,
+      "sourceUrl": null,
+      "license": null,
+      "newUseAllowed": false
+    },
+    {
+      "path": "/assets/covers/les-derniers-coups.webp",
+      "type": "illustration générée signalée dans la publication",
+      "pages": [
+        "index",
+        "recit-diyar-omri-les-derniers-coups"
+      ],
+      "rightsStatus": "provenance_a_documenter",
+      "author": null,
+      "sourceUrl": null,
+      "license": null,
+      "newUseAllowed": false
+    }
+  ]
+}
