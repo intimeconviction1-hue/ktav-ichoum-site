@@ -19,7 +19,7 @@
   function closeMenu(){
     if(!menu)return;
     menu.classList.remove("open");document.body.classList.remove("ki-menu-open");
-    if(menuOpener)menuOpener.focus();menu.inert=true;menu.setAttribute("aria-hidden","true");
+    menu.inert=true;menu.setAttribute("aria-hidden","true");
     document.querySelectorAll("[data-menu-open]").forEach(function(b){b.setAttribute("aria-expanded","false");});
     if(menuOpener)menuOpener.focus();
   }
@@ -117,7 +117,7 @@
     dialog.showModal();input.focus();
     if(searchData){showResults();return;}
     status.textContent="Chargement des articles…";
-    fetch("/assets/search-index.json?v=20261104").then(function(r){if(!r.ok)throw Error();return r.json();}).then(function(data){searchData=data;showResults();}).catch(function(){status.textContent="Recherche momentanément indisponible. Fermez puis réessayez.";});
+    fetch("/assets/search-index.json?v=20261205-privacy",{cache:"no-store"}).then(function(r){if(!r.ok)throw Error();return r.json();}).then(function(data){searchData=data;showResults();}).catch(function(){status.textContent="Recherche momentanément indisponible. Fermez puis réessayez.";});
   });
   // Ne jamais confirmer une inscription sans service de collecte.
   document.querySelectorAll("form.nlform").forEach(function(f){
