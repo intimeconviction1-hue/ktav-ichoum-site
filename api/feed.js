@@ -220,7 +220,8 @@ function lireDate(brut) {
 
   // Fuseaux israeliens ecrits en toutes lettres, refuses par le moteur JS
   const n = s
-    .replace(/\b(IST|IDT|Israel Standard Time|Israel Daylight Time)\b/i, '+0300')
+    .replace(/\b(IST|Israel Standard Time)\b/i, '+0200')
+    .replace(/\b(IDT|Israel Daylight Time)\b/i, '+0300')
     .replace(/\bGMT\s*\+\s*0?3(:?00)?\b/i, '+0300')
     .replace(/\bGMT\s*\+\s*0?2(:?00)?\b/i, '+0200')
     .replace(/\bUT\b/i, 'UTC');
@@ -431,7 +432,7 @@ export default async function handler(req, res) {
         stats.recus++;
 
         const t = lireDate(it.pubDate);
-        if (Number.isNaN(t) || t < cutoff) {
+        if (Number.isNaN(t) || t < cutoff || t > Date.now() + 5 * 60 * 1000) {
           stats.horsFenetre++;
           rejet(
             Number.isNaN(t)
@@ -477,8 +478,7 @@ export default async function handler(req, res) {
       }
     }
 
-    // Le modele traduit et tranche les soupcons ; les suspects non leves
-    // restent ecartes. items est complete par reintegration.
+    // Les soupçons restent en quarantaine. Seuls les titres traduits et explicitement validés sont publiés.
     items.sort((a,b) => new Date(b.pubDate) - new Date(a.pubDate));
     const trad = await traduireEtQualifier(items, []);
     for (let i = items.length - 1; i >= 0; i--) { if (!items[i].qualifie || /[\u0590-\u05FF]/.test(items[i].title)) items.splice(i,1); else delete items[i].titleOrig; }
