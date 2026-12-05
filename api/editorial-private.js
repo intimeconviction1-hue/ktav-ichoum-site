@@ -9,7 +9,7 @@ export function caseKey(x){
  const t=String(x.title||'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
  const date=String(x.pubDate||'').slice(0,10);
  // A conservative cluster for the documented Nazareth/Aksal incident.
- if(date&&/fusillade|assassinat|tirs|coups de feu/.test(t)&&/nazareth|aksal|afoula|afula/.test(t)&&/vehicule|tunnel|cinq blesses/.test(t))return 'review:nazareth-region:'+date;
+ if(date&&/fusillade|assassinat|tirs|coups de feu|shooting|gunfire|ירי/.test(t)&&/nazareth|aksal|iksal|afoula|afula|נצרת|אכסאל|עפולה/.test(t)&&/vehicule|tunnel|cinq blesses|vehicle|car|five injured|רכב|מנהרה|חמישה פצועים/.test(t))return 'review:nazareth-region:'+date;
  return null;
 }
 export function selectCandidates(items,known=[]){
@@ -25,13 +25,14 @@ export function selectCandidates(items,known=[]){
  }
  return out;
 }
-export function makeHandler({secret=()=>process.env.EDITORIAL_ACCESS_TOKEN,storage,collect}){
+export function makeHandler({secret=()=>process.env.EDITORIAL_ACCESS_TOKEN,storage,collect,smoke=async()=>{const {testBlob}=await import('../scripts/blob-smoke.mjs');return testBlob();}}){
  return async function(req,res){
   res.setHeader('Cache-Control','private, no-store');res.setHeader('X-Robots-Tag','noindex, nofollow');res.setHeader('Vary','Authorization');
   if(!authorized(req.headers?.authorization,secret()))return res.status(401).json({error:'Unauthorized'});
   if(!['GET','POST'].includes(req.method)){res.setHeader('Allow','GET, POST');return res.status(405).json({error:'Method not allowed'});}
   try{
    if(req.method==='GET'){const data=await storage.read();return res.status(data?200:404).json(data||{error:'No edition'});}
+   if(req.query?.action==='smoke')return res.status(200).json(await smoke());
    const data={createdAt:new Date().toISOString(),candidates:await collect(),publicationAllowed:false};
    await storage.write(data);const readback=await storage.read();if(JSON.stringify(readback)!==JSON.stringify(data))throw Error('roundtrip mismatch');return res.status(200).json({stored:data.candidates.length,readback:readback.candidates.length,publicationAllowed:false});
   }catch{return res.status(503).json({error:'Editorial service unavailable'});}
