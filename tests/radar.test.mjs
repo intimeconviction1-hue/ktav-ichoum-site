@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+const source = await readFile(new URL('../api/feed.js', import.meta.url), 'utf8');
+const { mentionsMinor, lireDate, parse, normalizeTitle } = await import('data:text/javascript;base64,'+Buffer.from(source).toString('base64'));
+test('Hebrew deduplication retains distinct letters',()=>{assert.notEqual(normalizeTitle('בית משפט'),normalizeTitle('משטרה')); assert.equal(normalizeTitle('בית משפט!'),normalizeTitle('בית משפט'));});
+test('minor indicators in Hebrew and French',()=>{assert.equal(mentionsMinor('קטין'),true);assert.equal(mentionsMinor('Une enfant est blessée'),true);});
+test('Israeli standard time',()=>assert.equal(lireDate('Sat, 05 Dec 2026 10:00:00 IST'),Date.parse('2026-12-05T08:00:00Z')));
+test('Israeli daylight time',()=>assert.equal(lireDate('Sat, 04 Jul 2026 10:00:00 IDT'),Date.parse('2026-07-04T07:00:00Z')));
+test('RSS CDATA date and XML entities',()=>{const r=parse('<rss><channel><item><title><![CDATA[Justice &amp; police]]></title><link>https://example.org/a</link><pubDate><![CDATA[Sat, 05 Dec 2026 10:00:00 GMT]]></pubDate></item></channel></rss>');assert.equal(r.length,1);assert.equal(r[0].title,'Justice & police');assert.equal(r[0].pubDate,'Sat, 05 Dec 2026 10:00:00 GMT');});
+test('reject non-http links',()=>assert.equal(parse('<rss><item><title>Test</title><link>javascript:alert(1)</link></item></rss>').length,0));
+test('Atom link href',()=>assert.equal(parse('<feed><entry><title>Justice</title><link href="https://example.org/a"/><updated>2026-12-05T10:00:00Z</updated></entry></feed>').length,1));
