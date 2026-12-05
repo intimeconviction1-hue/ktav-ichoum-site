@@ -11,9 +11,9 @@
         "https://www.globes.co.il/news/article.aspx?did=1001566149",
         "https://www.mako.co.il/news-money/2026_q4/Article-59b918094ad32a1032.htm"
       ],
-      "status": "sources_reperees",
+      "status": "commitee",
       "nextReview": "2026-12-06",
-      "publication": null,
+      "publication": "/synthese-factures-galilee-decembre",
       "judgmentVerified": false
     },
     {
@@ -24,9 +24,9 @@
       "sources": [
         "https://www.jpost.com/israel-news/article-917127"
       ],
-      "status": "sources_reperees",
+      "status": "commitee",
       "nextReview": "2026-12-06",
-      "publication": null,
+      "publication": "/synthese-extradition-chypre-decembre",
       "judgmentVerified": false
     },
     {
@@ -37,9 +37,9 @@
       "sources": [
         "https://www.yomyom.net/article.asp?id=69032"
       ],
-      "status": "sources_reperees",
+      "status": "commitee",
       "nextReview": "2026-12-06",
-      "publication": null,
+      "publication": "/synthese-eilat-rehabilitation-decembre",
       "judgmentVerified": false
     },
     {
@@ -50,9 +50,9 @@
       "sources": [
         "https://www.yomyom.net/article.asp?id=69028"
       ],
-      "status": "sources_reperees",
+      "status": "commitee",
       "nextReview": "2026-12-06",
-      "publication": null,
+      "publication": "/synthese-eilat-cambriolages-decembre",
       "judgmentVerified": false
     },
     {
@@ -63,9 +63,9 @@
       "sources": [
         "https://br7news.co.il/he/news/news-1796293038"
       ],
-      "status": "sources_reperees",
+      "status": "commitee",
       "nextReview": "2026-12-06",
-      "publication": null,
+      "publication": "/synthese-beer-sheva-universite-decembre",
       "judgmentVerified": false
     }
   ]
