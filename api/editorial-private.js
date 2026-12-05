@@ -5,15 +5,22 @@ const digest=s=>createHash('sha256').update(s).digest();
 export function authorized(header,secret){
  return typeof secret==='string'&&secret.length>=32&&typeof header==='string'&&header.startsWith('Bearer ')&&timingSafeEqual(digest(header.slice(7)),digest(secret));
 }
+export function caseKey(x){
+ const t=String(x.title||'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
+ const date=String(x.pubDate||'').slice(0,10);
+ // A conservative cluster for the documented Nazareth/Aksal incident.
+ if(date&&/fusillade|assassinat|tirs|coups de feu/.test(t)&&/nazareth|aksal|afoula|afula/.test(t)&&/vehicule|tunnel|cinq blesses/.test(t))return 'review:nazareth-region:'+date;
+ return null;
+}
 export function selectCandidates(items,known=[]){
- const seen=new Set(known);const out=[];
+ const seen=new Set(known);const cases=new Set();const out=[];
  for(const x of items||[]){
   if(out.length>=5)break;
   if(x.qualifie!==true||typeof x.title!=='string'||!x.title.trim()||typeof x.link!=='string')continue;
   let u;try{u=new URL(x.link);}catch{continue;}
-  if(u.protocol!=='https:'||u.username||u.password)continue;
+  if(u.protocol!=='https:'||u.username||u.password||/\/(forreal|reality|entertainment|celebs|television)(\/|$)/i.test(u.pathname))continue;
   u.hash='';for(const k of [...u.searchParams.keys()])if(/^(utm_|fbclid$|gclid$)/i.test(k))u.searchParams.delete(k);
-  if(seen.has(u.href))continue;seen.add(u.href);
+  if(seen.has(u.href))continue;seen.add(u.href);const key=caseKey(x);if(key&&cases.has(key))continue;if(key)cases.add(key);
   out.push({title:x.title,source:x.source,url:u.href,published:x.pubDate,theme:x.theme,stage:'source_to_verify',publicationAllowed:false});
  }
  return out;
@@ -26,7 +33,7 @@ export function makeHandler({secret=()=>process.env.EDITORIAL_ACCESS_TOKEN,stora
   try{
    if(req.method==='GET'){const data=await storage.read();return res.status(data?200:404).json(data||{error:'No edition'});}
    const data={createdAt:new Date().toISOString(),candidates:await collect(),publicationAllowed:false};
-   await storage.write(data);return res.status(200).json({stored:data.candidates.length,publicationAllowed:false});
+   await storage.write(data);const readback=await storage.read();if(JSON.stringify(readback)!==JSON.stringify(data))throw Error('roundtrip mismatch');return res.status(200).json({stored:data.candidates.length,readback:readback.candidates.length,publicationAllowed:false});
   }catch{return res.status(503).json({error:'Editorial service unavailable'});}
  };
 }
