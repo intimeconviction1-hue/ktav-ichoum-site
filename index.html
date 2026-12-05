@@ -26,8 +26,10 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@500;600;700&family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600&family=Newsreader:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 
+<link rel="preload" as="image" href="/assets/photos/cour-supreme-jerusalem.jpg" fetchpriority="high">
+
 <!-- CSS GLOBAL -->
-<link rel="stylesheet" href="./assets/styles.css?v=20261104-reading">
+<link rel="stylesheet" href="./assets/styles.css?v=20261205-m05">
 
 <!-- NOUVEL HABILLAGE HOMEPAGE -->
 <link rel="stylesheet" href="./assets/home.css?v=20261205-d04">
@@ -1429,7 +1431,7 @@
      JS GLOBAL EXISTANT
      ===================================================== -->
 
-<script src="./assets/app.js?v=20261104-reading"></script>
+<script src="./assets/app.js?v=20261205-m05"></script>
 
 
 <!-- =====================================================
@@ -1548,7 +1550,8 @@
 
     return (
       x &&
-      x.title &&
+      typeof x.title === "string" && x.title &&
+      typeof x.link === "string" && /^https?:\/\//i.test(x.link) &&
       !/[\u0590-\u05FF]/.test(x.title)
     );
 
@@ -1761,7 +1764,7 @@
     fetch(
       '/api/feed',
       {
-        cache:'no-store'
+        cache:'default'
       }
     )
 
@@ -1791,11 +1794,11 @@
 
         render(d);
 
-      }else if(tries < 6){
+      }else if(tries < 3){
 
         setTimeout(
           go,
-          2500
+          5000
         );
 
       }else{
@@ -1812,6 +1815,7 @@
   setInterval(
     function(){
 
+      if(document.hidden) return;
       fetchFeed(function(d){
 
         if(d && d.fr){
