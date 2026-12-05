@@ -95,5 +95,11 @@
       "destination": "/recit-srour-shuafat",
       "permanent": true
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/news-sitemap.xml",
+      "destination": "/api/news-sitemap"
+    }
   ]
 }
