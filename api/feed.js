@@ -459,7 +459,7 @@ export default async function handler(req, res) {
         // Soupcon de mineur : mis de cote, tranche plus bas par le modele
         const soupcon = mentionsMinor(it.title);
 
-        const key = it.title.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
+        const key = normalizeTitle(it.title);
         let linkKey; try { const u = new URL(it.link); u.hash = ''; for (const k of [...u.searchParams.keys()]) if (/^(utm_|fbclid$|gclid$)/i.test(k)) u.searchParams.delete(k); linkKey = u.href; } catch { continue; }
         if ((key && seen.has('t:'+key)) || seen.has('u:'+linkKey)) { stats.doublons++; continue; }
         if (key) seen.add('t:'+key); seen.add('u:'+linkKey);
@@ -520,3 +520,6 @@ export default async function handler(req, res) {
     res.status(503).json({ ok: false, error: 'Flux temporairement indisponible', fr: [], il: [], items: [] });
   }
 }
+
+function normalizeTitle(title) { return String(title).normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ''); }
+export { mentionsMinor, lireDate, parse, normalizeTitle };
