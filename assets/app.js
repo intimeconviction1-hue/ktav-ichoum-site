@@ -63,6 +63,31 @@
     }else{notify("Copie indisponible : utilisez la barre d’adresse.");}
   });
 
+  // Partage éditorial sans SDK, cookie ni compte social inventé.
+  var articleHead=document.querySelector(".art-head");
+  if(articleHead){
+    var canonical=document.querySelector('link[rel="canonical"]');
+    var url=canonical?canonical.href:location.href;
+    var heading=articleHead.querySelector("h1");
+    var title=heading?heading.textContent.trim():document.title;
+    var share=articleHead.querySelector(".share");
+    if(!share){share=document.createElement("div");share.className="share";share.setAttribute("aria-label","Partager cet article");articleHead.appendChild(share);}
+    var links=[
+      ["Facebook","https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(url)],
+      ["LinkedIn","https://www.linkedin.com/sharing/share-offsite/?url="+encodeURIComponent(url)],
+      ["X","https://twitter.com/intent/tweet?text="+encodeURIComponent(title)+"&url="+encodeURIComponent(url)],
+      ["WhatsApp","https://wa.me/?text="+encodeURIComponent(title+" "+url)]
+    ];
+    links.forEach(function(entry){
+      if(share.querySelector('[data-partage="'+entry[0]+'"]'))return;
+      var a=document.createElement("a");a.href=entry[1];a.target="_blank";a.rel="noopener noreferrer";a.setAttribute("data-partage",entry[0]);a.setAttribute("aria-label","Partager sur "+entry[0]);a.textContent=entry[0];a.style.cssText="width:auto;padding:0 10px;font-size:12px";share.appendChild(a);
+    });
+    if(!share.querySelector('[data-partage="copier"]')){
+      var copy=document.createElement("a");copy.href=url;copy.setAttribute("data-partage","copier");copy.textContent="Copier le lien";copy.style.cssText="width:auto;padding:0 10px;font-size:12px";share.appendChild(copy);
+    }
+    share.style.flexWrap="wrap";
+  }
+
   // Recherche locale dans les articles publiés.
   var searchData;
   function normalize(s){return s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();}
