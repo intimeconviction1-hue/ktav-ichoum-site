@@ -101,6 +101,5 @@
       "source": "/news-sitemap.xml",
       "destination": "/api/news-sitemap"
     }
-  ],
-  "buildCommand": "node scripts/editorial-production-recipe.mjs"
+  ]
 }
