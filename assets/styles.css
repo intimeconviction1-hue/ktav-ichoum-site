@@ -988,3 +988,33 @@ body.ki-menu-open{overflow:hidden}
  .byline .share{margin-left:0}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* M05 : navigation tactile et adaptation des petits écrans. */
+.mobile-menu:not(.open){visibility:hidden;pointer-events:none}
+.mobile-menu.open{visibility:visible;pointer-events:auto}
+[lang="he"],[dir="rtl"]{unicode-bidi:isolate;overflow-wrap:anywhere}
+.lw-item.lw-rtl a,.lw-item.lw-rtl .so{unicode-bidi:isolate;text-align:start}
+@media(max-width:768px){
+ .masthead .wrap,.home .masthead .wrap{display:flex;justify-content:space-between;align-items:center;gap:8px;height:auto;min-height:76px;padding:12px 14px}
+ .masthead .brand,.home .masthead .brand{min-width:0;margin:0;gap:8px;flex-shrink:1}
+ .masthead .brand .word,.home .masthead .brand .word{font-size:clamp(1.45rem,6.8vw,2.1rem);white-space:normal;overflow-wrap:normal}
+ .masthead .brand .emblem{width:32px;height:32px;flex-basis:32px}
+ .masthead .mast-actions{flex:0 0 auto;margin-left:auto;gap:4px}
+ .masthead .mast-actions>.btn--primary{display:none}
+ .masthead .burger,.mobile-menu [data-menu-close],.mobile-menu nav a{min-width:44px;min-height:44px}
+ .mobile-menu{padding: max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));overscroll-behavior:contain}
+ .mobile-menu .mm-head{gap:8px}
+ .mobile-menu nav a{display:flex;align-items:center}
+ .util .wrap,.home .util .wrap{height:auto;min-height:44px;gap:6px;flex-wrap:wrap}
+ .util .left,.util .right{gap:6px;min-width:0}
+ .ticker .track,.main-grid>*,.hero-grid>*,.story>*,.side-card>*,.lw-item>*{min-width:0}
+ .home .hero-grid,.home .main-grid,.home .wow-grid{grid-template-columns:minmax(0,1fr)}
+ .home .lead .overlay{padding-inline:clamp(16px,5vw,24px)}
+ .home .lead .lead-titre,.home .side-card h3,.home .story h3,.art-head h1{overflow-wrap:anywhere}
+ .home .lead-read{left:16px;right:16px}
+ .home .story{grid-template-columns:minmax(70px,26%) minmax(0,1fr)}
+ .home .side-card{grid-template-columns:minmax(70px,26%) minmax(0,1fr)}
+ .art-body img,.art-body iframe,.art-body video{max-width:100%}
+ .art-body pre{max-width:100%;overflow-x:auto}
+ .art-body a{overflow-wrap:anywhere}
+}
