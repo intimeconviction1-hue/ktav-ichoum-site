@@ -16,7 +16,13 @@ for(const x of feed.fr){
  // Do not store titles, identities or URLs in a public CI artifact.
  slots.push({slot:slots.length+1,source:x.source,theme:x.theme,date:x.pubDate,status:'source_to_verify',checks:{primarySource:false,proceduralStage:false,privacy:false,translation:false,originalDraft:false,imageRights:false,editorialApproval:false}});
 }
-const report={generatedAt:new Date().toISOString(),target:5,candidates:slots.length,missing:5-slots.length,slots,sourceHealth:(feed.debug?.sources||[]).map(x=>({id:x.id,ok:x.ok,received:x.brut,retained:x.retenus})),publicationAllowed:false};
+// La collecte ne suffit pas pour produire un récit fiable : les preuves doivent être fournies et vérifiées.
+const rights=JSON.parse(await readFile('assets/photos/droits.json','utf8'));
+const eligibleImages=rights.entries.filter(x=>x.newUseAllowed===true&&x.rightsStatus==='verifie'&&x.author&&x.sourceUrl&&x.license);
+for(const slot of slots){
+ slot.preparation={format:'synthese_originale',language:'fr',requiredSections:['titre','chapo','faits_attribues','stade_procedural','points_non_confirmes','sources','mention_illustration'],requiredEvidence:['source_integrale','date','attribution','qualification_juridique'],imagePolicy:eligibleImages.length?'registered_verified_only':'original_abstract_graphic_only',publicationBlocked:true};
+}
+const report={generatedAt:new Date().toISOString(),target:5,candidates:slots.length,missing:5-slots.length,slots,sourceHealth:(feed.debug?.sources||[]).map(x=>({id:x.id,ok:x.ok,received:x.brut,retained:x.retenus})),verifiedImages:eligibleImages.length,publicationAllowed:false};
 await writeFile('editorial-readiness.json',JSON.stringify(report,null,2));
 console.log(JSON.stringify({candidates:report.candidates,missing:report.missing,sourceHealth:report.sourceHealth}));
 if(!report.sourceHealth.some(x=>x.ok))process.exitCode=1;
