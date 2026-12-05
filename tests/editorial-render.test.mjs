@@ -1,0 +1,8 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {generatePublication} from '../scripts/editorial-render.mjs';
+const draft={id:'a'.repeat(64),revision:1,status:'ready_for_publication',checks:['sources','facts','privacy','presumption','originality','rights','approval'],headline:'Titre <script>',body:'Un article original.\n\nDeuxième paragraphe.',evidence:'Sources contrôlées',rights:'Illustration originale',stage:'Enquête',image:'original',candidate:{url:'https://example.org/article'}};
+const base={draft,date:'2026-01-01T10:00:00.000Z',homepage:'<section class="wow-dossiers wrap"></section>',sitemap:'<urlset></urlset>'};
+test('publication generator creates canonical, structured data and matching links',()=>{const p=generatePublication(base);const a=p.files[p.slug+'.html'];assert.ok(a.includes('<link rel="canonical" href="'+p.url+'"'));assert.ok(a.includes('NewsArticle'));assert.ok(p.files['index.html'].includes('href="/'+p.slug+'"'));assert.ok(p.files['sitemap.xml'].includes('<loc>'+p.url+'</loc>'));assert.equal(p.publicationAllowed,false);});
+test('article content is escaped and JSON-LD script termination prevented',()=>{const p=generatePublication({...base,draft:{...draft,headline:'</script><script>alert(1)</script>'}});assert.ok(!p.files[p.slug+'.html'].includes('<script>alert(1)</script>'));});
+test('reject unapproved, duplicate and unverified photo packages',()=>{assert.throws(()=>generatePublication({...base,draft:{...draft,status:'draft'}}));const p=generatePublication(base);assert.throws(()=>generatePublication({...base,sitemap:p.files['sitemap.xml']}));assert.throws(()=>generatePublication({...base,draft:{...draft,image:'licensed'}}));});
