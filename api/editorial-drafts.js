@@ -32,12 +32,13 @@ export function makeDraftHandler({storage,secret=()=>process.env.EDITORIAL_ACCES
  const path='editorial/drafts/'+input.id+'.json';
  const prev=await storage.read(path);
  if(req.method==='GET')return res.status(200).json({draft:prev||null});
- let next;try{next=transition(prev,input,candidate)}catch{return res.status(409).json({error:'Invalid editorial transition or incomplete evidence'});}
- await storage.write(path,next);const back=await storage.read(path);
+ const revision=prev?.revision??0;if(!Number.isSafeInteger(input.expectedRevision)||input.expectedRevision!==revision)return res.status(409).json({error:'Revision conflict',revision});
+ let next;try{next={...transition(prev,input,candidate),revision:revision+1}}catch{return res.status(409).json({error:'Invalid editorial transition or incomplete evidence'});}
+ if(!await storage.compareAndWrite(path,next,prev))return res.status(409).json({error:'Concurrent revision conflict'});const back=await storage.read(path);
  if(JSON.stringify(back)!==JSON.stringify(next))throw Error('readback');
  return res.status(200).json({draft:back});
  }catch{return res.status(503).json({error:'Editorial storage unavailable'});}
  };
 }
-const storage={async read(path){const {get}=await import('@vercel/blob');const r=await get(path,{access:'private',useCache:false});return r?.statusCode===200?new Response(r.stream).json():null;},async write(path,data){const {put}=await import('@vercel/blob');await put(path,JSON.stringify(data),{access:'private',allowOverwrite:true,addRandomSuffix:false,contentType:'application/json'});}};
+const storage={async read(path){const {get}=await import('@vercel/blob');const r=await get(path,{access:'private',useCache:false});if(r?.statusCode!==200)return null;const data=await new Response(r.stream).json();if(path.startsWith('editorial/drafts/'))Object.defineProperty(data,'_etag',{value:r.blob?.etag,enumerable:false});return data;},async compareAndWrite(path,data,previous){const {put,BlobPreconditionFailedError,BlobAlreadyExistsError}=await import('@vercel/blob');if(previous&&!previous._etag)throw Error('Missing storage ETag');try{await put(path,JSON.stringify(data),{access:'private',allowOverwrite:!!previous,addRandomSuffix:false,contentType:'application/json',...(previous?{ifMatch:previous._etag}:{})});return true;}catch(e){if((BlobPreconditionFailedError&&e instanceof BlobPreconditionFailedError)||(BlobAlreadyExistsError&&e instanceof BlobAlreadyExistsError)||e?.name==='BlobPreconditionFailedError'||e?.name==='BlobAlreadyExistsError')return false;throw e;}}};
 export default makeDraftHandler({storage});
