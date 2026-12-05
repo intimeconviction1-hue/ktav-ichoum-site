@@ -42,12 +42,16 @@ function publiable(x) {
 
 export default async function handler(req, res) {
   const theme = (req.query && req.query.theme) || '';
-  const proto = (req.headers['x-forwarded-proto'] || 'https').split(',')[0];
-  const host = req.headers['x-forwarded-host'] || req.headers.host;
+  if (req.method !== 'GET' && req.method !== 'HEAD') {
+    res.setHeader('Allow', 'GET, HEAD');
+    return res.status(405).end();
+  }
 
   let items = [];
   try {
-    const r = await fetch(`${proto}://${host}/api/feed`, {
+    const r = await fetch(`${SITE}/api/feed`, {
+      redirect: 'error',
+      signal: AbortSignal.timeout(15000),
       headers: { 'user-agent': 'ktav-ichoum-rss' }
     });
     const data = await r.json();
